@@ -69,7 +69,6 @@ in {
   home.username = "janlely";
   home.homeDirectory = "/home/janlely";
   fonts.fontconfig.enable = true;
-  nixpkgs.config.allowUnfree = true;
   home.packages = with pkgs; [
     curl wget google-chrome virt-manager
     vulkan-tools vulkan-loader mesa-demos
