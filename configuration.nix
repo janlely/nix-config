@@ -179,6 +179,7 @@
     pkgs.cloudflared
     ghostty
     tmux
+    imagemagick
   ];
 
   services.blueman.enable = true;
