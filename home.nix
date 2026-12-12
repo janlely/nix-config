@@ -68,7 +68,6 @@
 in {
   home.username = "janlely";
   home.homeDirectory = "/home/janlely";
-  nixpkgs.config.allowUnfree = true;
   fonts.fontconfig.enable = true;
   home.packages = with pkgs; [
     curl wget google-chrome virt-manager
@@ -91,7 +90,8 @@ in {
     pkgs.retroarch
     pkgs.uv
     unzip
-    vlc
+    vlc tinymediamanager
+    thunar
   ];
 
   services.syncthing.enable = true;
@@ -116,7 +116,7 @@ in {
       set -gx PATH "$HOME/.local/bin" $PATH
     '';
   };
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
   home.sessionVariables = {
     MUTTER_DEBUG_DISABLE_HW_CURSORS = "1";
     WLR_NO_HARDWARE_CURSORS = "1";
@@ -176,6 +176,8 @@ in {
         { name = "float-ghostty"; match.class = "com.mitchellh.ghostty"; float = true; size = "1720 720"; }
         { name = "float-ccswitch"; match.class = "cc-switch"; float = true; size = "1720 720"; }
         { name = "float-vlc"; match.class = "vlc"; float = true; size = "1720 720"; }
+        { name = "float-tiny"; match.class = "org-tinymediamanager-TinyMediaManager"; float = true; size = "1720 720"; }
+        { name = "float-thunar"; match.class = "thunar"; float = true; size = "1720 720"; }
         # flameshot: 浮动+不抢焦点+钉在所有workspace，防止截图时退出全屏
         { name = "flameshot-overlay"; match.class = "flameshot"; float = true; no_initial_focus = true; pin = true; no_anim = true; }
       ];
