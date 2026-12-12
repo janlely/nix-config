@@ -69,6 +69,7 @@ in {
   home.username = "janlely";
   home.homeDirectory = "/home/janlely";
   fonts.fontconfig.enable = true;
+  nixpkgs.config.allowUnfree = true;
   home.packages = with pkgs; [
     curl wget google-chrome virt-manager
     vulkan-tools vulkan-loader mesa-demos
@@ -124,6 +125,7 @@ in {
   };
   home.pointerCursor = {
     gtk.enable = true; x11.enable = true;
+    enable = true;
     name = "Bibata-Modern-Ice"; package = pkgs.bibata-cursors; size = 24;
   };
   wayland.windowManager.hyprland = {
