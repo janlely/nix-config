@@ -364,6 +364,12 @@
     ];
   };
 
+  fileSystems."/mnt/local-data" = {
+    device = "/dev/disk/by-label/local-data";
+    fsType = "xfs";
+    options = [ "noatime" "nodiratime" ];
+  };
+
 
   programs.appimage = {
     enable = true;
