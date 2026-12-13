@@ -134,6 +134,28 @@ hl.window_rule({
   size = "1720 720",
 })
 
+hl.window_rule({
+  name = "float-nautilus",
+  match = { class = "org.gnome.Nautilus" },
+  float = true,
+  size = "1720 720",
+})
+
+hl.window_rule({
+  name = "float-xarchive",
+  match = { class = "xarchiver" },
+  float = true,
+  size = "1720 720",
+})
+
+
+hl.window_rule({
+  name = "float-swayimg",
+  match = { class = "swayimg" },
+  float = true,
+  size = "1720 720",
+})
+
 -- Flameshot: 浮动+不抢焦点+钉在所有workspace，防止截图时退出全屏
 hl.window_rule({
   name = "flameshot-overlay",

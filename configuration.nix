@@ -180,6 +180,9 @@
     ghostty
     tmux
     imagemagick
+    nautilus
+    xarchiver
+    swayimg
   ];
 
   services.blueman.enable = true;
