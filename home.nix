@@ -8,6 +8,63 @@
     hyprctl dispatch 'hl.dsp.focus({ workspace = 1 })' >/dev/null 2>&1
     exec "$@"
   '';
+  hyprshot-region = pkgs.writeShellScriptBin "hyprshot-region" ''
+    #!/usr/bin/env bash
+    # 区域截图：记住上次选区 + satty 编辑微调
+
+    LOG="/tmp/hyprshot-region.log"
+    exec 2>>"$LOG"
+    echo "=== $(date) ===" >> "$LOG"
+
+    GEOM_FILE="$HOME/.cache/hyprshot-last-geom"
+    SAVE_DIR="$HOME/Pictures/Screenshots"
+    mkdir -p "$SAVE_DIR" 2>>"$LOG" || true
+
+    # 提示上次选区
+    if [ -f "$GEOM_FILE" ]; then
+        LAST_GEOM=$(cat "$GEOM_FILE")
+        notify-send -t 2000 "截图 | 上次选区" "$LAST_GEOM" 2>>"$LOG" || true
+        echo "last geom: $LAST_GEOM" >> "$LOG"
+    fi
+
+    # 选择区域
+    GEOM=$(slurp -f "%x,%y %wx%h" -d 2>>"$LOG") || exit 0
+    if [ -z "$GEOM" ]; then
+        echo "cancelled" >> "$LOG"
+        exit 0
+    fi
+    echo "geom: $GEOM" >> "$LOG"
+
+    # 保存选区
+    echo "$GEOM" > "$GEOM_FILE"
+
+    # 截图
+    FILE="$SAVE_DIR/$(date +%Y%m%d_%H%M%S).png"
+    if ! grim -g "$GEOM" "$FILE" 2>>"$LOG"; then
+        notify-send -t 3000 "截图失败" "grim 执行出错，查看 $LOG" 2>>"$LOG" || true
+        exit 1
+    fi
+    echo "saved: $FILE" >> "$LOG"
+
+    # 复制到剪贴板
+    wl-copy < "$FILE" 2>>"$LOG" || echo "wl-copy failed" >> "$LOG"
+
+    # 打开 satty 标注/裁剪/微调
+    if command -v satty &>/dev/null; then
+        echo "launching satty..." >> "$LOG"
+        satty -f "$FILE" -o "$FILE" \
+            --fullscreen \
+            --early-exit \
+            --actions-on-enter save-to-clipboard,save-to-file,exit \
+            --actions-on-right-click save-to-clipboard,exit \
+            --disable-notifications \
+            2>>"$LOG" &
+        echo "satty pid: $!" >> "$LOG"
+    else
+        echo "satty not found in PATH" >> "$LOG"
+        notify-send -t 3000 "satty 未安装" "rebuild 后即可使用标注功能" 2>>"$LOG" || true
+    fi
+  '';
   hypr-fullscreen = pkgs.writeShellScriptBin "hypr-fullscreen" ''
     #!/usr/bin/env bash
     # ws1 存放浮动窗口，ws2+ 存放全屏窗口
@@ -88,7 +145,7 @@ in {
     pkgs.wechat pkgs.proxychains-ng
     pkgs.stack pkgs.zellij
     pkgs.localsend pkgs.pi-coding-agent
-    nomacs tauon hypr-fullscreen ws1-launcher
+    nomacs tauon hypr-fullscreen ws1-launcher hyprshot-region slurp satty
     pkgs.retroarch
     pkgs.uv
     unzip
@@ -133,11 +190,7 @@ in {
     enable = true;
     extraConfig = builtins.readFile ./hyprland.lua;
   };
-  services.flameshot = {
-    enable = true;
-    settings = { General = { useGrimAdapter = true; disabledGrimWarning = true; savePath = "/home/janlely/Pictures/Screenshots"; saveAsFileExtension = "png"; uiColor = "#00ff00"; showHelp = true; copyPathAfterSave = true; }; };
-  };
-  programs.hyprlock = {
+    programs.hyprlock = {
     enable = true;
     settings = {
       general = { disable_loading_bar = false; grace = 300; hide_cursor = false; no_fade_in = false; };

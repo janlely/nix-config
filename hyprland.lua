@@ -36,7 +36,10 @@ hl.animation({ leaf = "windows", enabled = true, speed = 7, bezier = "easeOutQui
 hl.animation({ leaf = "fade", enabled = true, speed = 6, bezier = "easeOutQuint" })
 
 -- Autostart
-hl.exec_cmd("fcitx5")
+-- fcitx5 的 Wayland 前端需要 WAYLAND_DISPLAY 才能连上 Hyprland，
+-- 否则 Chrome 这类原生 Wayland 程序无法使用输入法。
+-- start-hyprland 没有导出 WAYLAND_DISPLAY，这里手动补上。
+hl.exec_cmd("WAYLAND_DISPLAY=wayland-1 fcitx5")
 
 -- Workspace rules: ws1 默认无 gaps
 hl.workspace_rule({ workspace = "f[1]", gaps_out = 0, gaps_in = 0 })
@@ -46,7 +49,7 @@ hl.bind(mainMod .. " + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.layout("swapwithmaster"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("ws1-launcher rofi -show drun -show-icons"))
 hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd("rofi -show window -show-icons"))
-hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("flameshot gui -p ~/Pictures/Screenshots"))
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("hyprshot-region"))
 hl.bind(mainMod .. " + left", hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
@@ -156,12 +159,3 @@ hl.window_rule({
   size = "1720 720",
 })
 
--- Flameshot: 浮动+不抢焦点+钉在所有workspace，防止截图时退出全屏
-hl.window_rule({
-  name = "flameshot-overlay",
-  match = { class = "flameshot" },
-  float = true,
-  no_focus = true,
-  pin = true,
-  no_anim = true,
-})
