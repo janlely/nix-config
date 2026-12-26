@@ -93,11 +93,32 @@
         "type": "github"
       }
     },
+    "pinshot": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798287631,
+        "narHash": "sha256-FSDaXk30RYr+oqfoTx+tegNOAYRrrDADuwUhTN8B/AA=",
+        "owner": "janlely",
+        "repo": "pinshot",
+        "rev": "cb411117749bb0daaf52e8e6eb53ad0a6861982a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "janlely",
+        "repo": "pinshot",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
-        "nur": "nur"
+        "nur": "nur",
+        "pinshot": "pinshot"
       }
     }
   },

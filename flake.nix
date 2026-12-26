@@ -13,6 +13,12 @@
     # 可选：NUR（社区包仓库）
     nur.url = "github:nix-community/NUR";
 
+    # 滚动截图工具
+    pinshot = {
+      url = "github:janlely/pinshot";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
   outputs = inputs @ { self, nixpkgs, home-manager, ... }:
